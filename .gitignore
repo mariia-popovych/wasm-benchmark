@@ -1,0 +1,6 @@
+node_modules/
+moodle/
+~$*
+*.docx
+*.pptx
+report/preview.pdf
