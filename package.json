@@ -1,0 +1,37 @@
+{
+  "name": "wasm-benchmark",
+  "version": "1.0.0",
+  "description": "Порівняння продуктивності JavaScript та WebAssembly",
+  "main": "index.js",
+  "scripts": {
+    "build:release": "asc assembly/index.ts -O3 --runtime stub --noAssert -o build/optimized.wasm -t build/optimized.wat",
+    "build:debug": "asc assembly/index.ts -O0 --runtime stub -o build/debug.wasm -t build/debug.wat",
+    "build": "npm run build:release && npm run build:debug && npm run build:c",
+    "bench": "node src/run-node.mjs --label node-default",
+    "bench:quick": "node src/run-node.mjs --label node-quick --quick",
+    "cold": "node src/cold-start.mjs",
+    "serve": "node src/serve.mjs",
+    "charts": "node src/charts.mjs",
+    "build:c": "clang --target=wasm32 --no-wasm-opt -O3 -nostdlib -mbulk-memory -Wl,--no-entry -Wl,--export-dynamic -o build/c_kernels.wasm c/kernels_ptr.c",
+    "report": "node report/build-report.mjs",
+    "slides": "node report/build-slides.cjs",
+    "schemes": "node src/schemes.mjs",
+    "moodle": "powershell -ExecutionPolicy Bypass -File report/make-moodle.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "assemblyscript": "^0.27.37"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "docx": "^9.16.2",
+    "pptxgenjs": "^4.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mariia-popovych/wasm-benchmark"
+  }
+}
