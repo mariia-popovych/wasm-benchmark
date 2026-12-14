@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>JS vs WebAssembly — браузерний тест</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+  pre { background: #f4f4f4; padding: 1rem; height: 420px; overflow: auto; font-size: 12px; }
+  button { padding: .5rem 1rem; margin-right: .5rem; }
+</style>
+</head>
+<body>
+<h1>Порівняння JavaScript і WebAssembly у браузері</h1>
+<p>Не перемикайте вкладку під час вимірювань: фонові вкладки браузер пригальмовує.</p>
+<p>
+  <label><input type="checkbox" id="quick"> Швидкий режим (менше вибірок)</label>
+</p>
+<p>
+  <button id="run">Запустити</button>
+  <button id="csv" disabled>Завантажити CSV</button>
+  <button id="save" disabled>Зберегти в results/</button>
+  <span id="status"></span>
+</p>
+<pre id="log"></pre>
+<script type="module">
+  import * as js from '../src/kernels.js';
+  import { makeTasks, runAll, toCSV } from '../src/bench.js';
+
+  const logEl = document.getElementById('log');
+  const statusEl = document.getElementById('status');
+  const log = (s) => { logEl.textContent += s + '\n'; logEl.scrollTop = logEl.scrollHeight; };
+  let rows = null;
+
+  async function load(file) {
+    const { instance } = await WebAssembly.instantiateStreaming(fetch('../build/' + file), { env: { abort() {} } });
+    return instance.exports;
+  }
+
+  document.getElementById('run').onclick = async () => {
+    logEl.textContent = '';
+    statusEl.textContent = 'Виконується... сторінка може не відповідати кілька хвилин';
+    await new Promise((r) => setTimeout(r, 50));
+    const wasm = { wasm: await load('optimized.wasm'), wasm_O0: await load('debug.wasm'), wasm_C: await load('c_kernels.wasm') };
+    log(navigator.userAgent);
+    const quick = document.getElementById('quick').checked;
+    const tasks = makeTasks(js, wasm);
+    rows = [];
+    // задачі запускаються по одній з паузою, щоб сторінка встигала оновлюватись
+    for (const t of tasks) {
+      rows.push(...runAll([t], () => performance.now(), log, { samples: quick ? 5 : 15, budgetMs: quick ? 500 : 2500 }));
+      await new Promise((r) => setTimeout(r, 20));
+    }
+    window.benchRows = rows;
+    statusEl.textContent = `Готово: ${rows.length} вимірювань, розбіжностей: ${rows.filter((r) => !r.ok).length}`;
+    document.getElementById('csv').disabled = false;
+    document.getElementById('save').disabled = false;
+  };
+
+  document.getElementById('csv').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([toCSV(rows)], { type: 'text/csv' }));
+    a.download = 'browser-results.csv';
+    a.click();
+  };
+  // зберігає CSV через src/serve.mjs у results/browser-<ім'я>.csv
+  document.getElementById('save').onclick = async () => {
+    const name = 'browser-' + (prompt('Назва браузера (латиницею)', 'chromium') || 'unknown') + '.csv';
+    const r = await fetch('/save?name=' + encodeURIComponent(name), { method: 'POST', body: toCSV(rows) });
+    statusEl.textContent = await r.text();
+  };
+</script>
+</body>
+</html>
