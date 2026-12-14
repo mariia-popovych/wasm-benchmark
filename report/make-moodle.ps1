@@ -4,7 +4,7 @@
 #   <префікс>_програма.zip – код програми з README
 # Потрібні Node.js і встановлений MS Word. Запуск з кореня проєкту:
 #   npm run moodle      або      powershell -ExecutionPolicy Bypass -File report\make-moodle.ps1
-param([string]$Prefix = '2026_ФЕІ-25_Попович_М-Д_А')
+param([string]$Prefix = '2026_ФеІ-25_Попович_М-Д_А')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root

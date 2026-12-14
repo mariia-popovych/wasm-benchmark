@@ -73,7 +73,7 @@ tb(s, [
 tb(s, 'Порівняльне дослідження продуктивності JavaScript та WebAssembly при виконанні обчислювальних задач', { x: 1.0, y: 2.2, w: 11.33, h: 2.0, fontSize: 36, bold: true, align: 'center', valign: 'middle' });
 tb(s, 'Курсова робота', { x: 1.0, y: 4.2, w: 11.33, h: 0.5, fontSize: 22, align: 'center', color: C.accent1 });
 tb(s, [
-  { text: 'Виконала: студентка групи ФЕІ-25', options: { breakLine: true } },
+  { text: 'Виконала: студентка групи ФеІ-25', options: { breakLine: true } },
   { text: 'спеціальності F3 Комп’ютерні науки', options: { breakLine: true } },
   { text: 'Попович М.-Д.А.', options: { breakLine: true, bold: true } },
   { text: 'Науковий керівник: доц. Гера О.Б.' },
