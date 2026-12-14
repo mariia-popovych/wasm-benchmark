@@ -1,0 +1,185 @@
+{
+  "label": "node-default",
+  "date": "2026-12-14T16:59:06.136Z",
+  "node": "v26.13.0",
+  "v8": "14.6.202.34-node.40",
+  "platform": "Windows_NT 10.0.26200 x64",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+  "cores": 8,
+  "ramGB": 15.8,
+  "execArgv": [],
+  "wasm": {
+    "optimized": {
+      "bytes": 1025,
+      "compileMs": 0.3725999999999985,
+      "instantiateMs": 0.06990000000000052
+    },
+    "debug": {
+      "bytes": 1213,
+      "compileMs": 0.1495000000000033,
+      "instantiateMs": 0.03499999999999659
+    },
+    "c_clang": {
+      "bytes": 1999,
+      "compileMs": 0.16729999999999734,
+      "instantiateMs": 0.0397000000000034
+    }
+  }
+}
+fib               15 js               median=    0.0059 ms  cv=  8.8%  reps=  2048  OK
+fib               15 wasm             median=    0.0021 ms  cv=  7.7%  reps=  8192  OK
+fib               15 wasm_O0          median=    0.0027 ms  cv= 10.2%  reps=  8192  OK
+fib               15 wasm_C           median=    0.0026 ms  cv= 15.2%  reps=  4096  OK
+fib               20 js               median=    0.0775 ms  cv= 18.1%  reps=   256  OK
+fib               20 wasm             median=    0.0224 ms  cv=  3.2%  reps=   512  OK
+fib               20 wasm_O0          median=    0.0270 ms  cv= 11.2%  reps=   512  OK
+fib               20 wasm_C           median=    0.0261 ms  cv=  3.8%  reps=   512  OK
+fib               25 js               median=    0.7885 ms  cv=  8.1%  reps=    16  OK
+fib               25 wasm             median=    0.2349 ms  cv=  7.8%  reps=    64  OK
+fib               25 wasm_O0          median=    0.2935 ms  cv=  9.0%  reps=    64  OK
+fib               25 wasm_C           median=    0.2828 ms  cv=  6.4%  reps=    64  OK
+fib               30 js               median=    8.9579 ms  cv= 57.9%  reps=     2  OK
+fib               30 wasm             median=    2.7396 ms  cv=  7.1%  reps=     4  OK
+fib               30 wasm_O0          median=    3.1866 ms  cv=  3.5%  reps=     4  OK
+fib               30 wasm_C           median=    2.9914 ms  cv=  7.1%  reps=     4  OK
+fib               32 js               median=   22.1095 ms  cv=  7.2%  reps=     1  OK
+fib               32 wasm             median=    7.5571 ms  cv=  9.9%  reps=     2  OK
+fib               32 wasm_O0          median=    8.4402 ms  cv=  9.2%  reps=     2  OK
+fib               32 wasm_C           median=    8.5460 ms  cv=  6.8%  reps=     2  OK
+mandelbrot        64 js               median=    0.8060 ms  cv=  4.5%  reps=     8  OK
+mandelbrot        64 wasm             median=    0.7961 ms  cv= 10.4%  reps=    16  OK
+mandelbrot        64 wasm_O0          median=    0.7858 ms  cv=  4.4%  reps=    16  OK
+mandelbrot        64 wasm_C           median=    0.7485 ms  cv=  3.9%  reps=    16  OK
+mandelbrot       128 js               median=    2.9165 ms  cv=  3.1%  reps=     4  OK
+mandelbrot       128 wasm             median=    3.0138 ms  cv=  3.6%  reps=     4  OK
+mandelbrot       128 wasm_O0          median=    3.1210 ms  cv=  3.9%  reps=     4  OK
+mandelbrot       128 wasm_C           median=    3.0689 ms  cv=  5.7%  reps=     4  OK
+mandelbrot       256 js               median=   12.7339 ms  cv=  2.8%  reps=     1  OK
+mandelbrot       256 wasm             median=   12.0585 ms  cv=  4.4%  reps=     1  OK
+mandelbrot       256 wasm_O0          median=   13.2252 ms  cv=  6.0%  reps=     1  OK
+mandelbrot       256 wasm_C           median=   12.2028 ms  cv= 17.0%  reps=     1  OK
+mandelbrot       512 js               median=   48.4138 ms  cv=  2.7%  reps=     1  OK
+mandelbrot       512 wasm             median=   47.7803 ms  cv=  3.1%  reps=     1  OK
+mandelbrot       512 wasm_O0          median=   48.7395 ms  cv=  2.8%  reps=     1  OK
+mandelbrot       512 wasm_C           median=   47.7904 ms  cv= 22.3%  reps=     1  OK
+mandelbrot      1024 js               median=  193.9340 ms  cv=  2.3%  reps=     1  OK
+mandelbrot      1024 wasm             median=  202.7741 ms  cv=  3.3%  reps=     1  OK
+mandelbrot      1024 wasm_O0          median=  210.7068 ms  cv=  8.2%  reps=     1  OK
+mandelbrot      1024 wasm_C           median=  204.4155 ms  cv=  4.5%  reps=     1  OK
+matmul            32 js               median=    0.0598 ms  cv=  3.8%  reps=   256  OK
+matmul            32 wasm             median=    0.0236 ms  cv=  5.5%  reps=   512  OK
+matmul            32 wasm_O0          median=    0.0299 ms  cv=  8.0%  reps=   512  OK
+matmul            32 wasm_C           median=    0.0227 ms  cv=  3.2%  reps=   512  OK
+matmul            64 js               median=    0.5094 ms  cv= 12.0%  reps=    32  OK
+matmul            64 wasm             median=    0.2152 ms  cv=  5.3%  reps=    64  OK
+matmul            64 wasm_O0          median=    0.1890 ms  cv=  4.8%  reps=    64  OK
+matmul            64 wasm_C           median=    0.1389 ms  cv=  3.9%  reps=   128  OK
+matmul           128 js               median=    3.8706 ms  cv=  4.3%  reps=     4  OK
+matmul           128 wasm             median=    1.5192 ms  cv=  5.5%  reps=     8  OK
+matmul           128 wasm_O0          median=    1.5504 ms  cv=  4.3%  reps=     8  OK
+matmul           128 wasm_C           median=    1.1810 ms  cv=  5.1%  reps=    16  OK
+matmul           256 js               median=   27.5533 ms  cv=  7.8%  reps=     1  OK
+matmul           256 wasm             median=   14.8781 ms  cv=  9.7%  reps=     1  OK
+matmul           256 wasm_O0          median=   12.4929 ms  cv= 10.6%  reps=     1  OK
+matmul           256 wasm_C           median=    9.4866 ms  cv=  1.9%  reps=     2  OK
+matmul           512 js               median=  218.2030 ms  cv=  2.4%  reps=     1  OK
+matmul           512 wasm             median=  103.0477 ms  cv=  6.4%  reps=     1  OK
+matmul           512 wasm_O0          median=   98.1479 ms  cv=  3.8%  reps=     1  OK
+matmul           512 wasm_C           median=   84.1055 ms  cv=  5.4%  reps=     1  OK
+sieve           1000 js               median=    0.0017 ms  cv=  5.9%  reps=  8192  OK
+sieve           1000 wasm             median=    0.0012 ms  cv=  4.3%  reps= 16384  OK
+sieve           1000 wasm_O0          median=    0.0011 ms  cv=  1.5%  reps= 16384  OK
+sieve           1000 wasm_C           median=    0.0008 ms  cv=  2.3%  reps= 16384  OK
+sieve          10000 js               median=    0.0168 ms  cv=  7.3%  reps=  1024  OK
+sieve          10000 wasm             median=    0.0123 ms  cv=  6.3%  reps=  1024  OK
+sieve          10000 wasm_O0          median=    0.0122 ms  cv= 18.6%  reps=  1024  OK
+sieve          10000 wasm_C           median=    0.0089 ms  cv=  4.7%  reps=  2048  OK
+sieve         100000 js               median=    0.1784 ms  cv=  2.2%  reps=    64  OK
+sieve         100000 wasm             median=    0.1327 ms  cv=  2.2%  reps=   128  OK
+sieve         100000 wasm_O0          median=    0.1406 ms  cv=  2.9%  reps=   128  OK
+sieve         100000 wasm_C           median=    0.1166 ms  cv=  1.2%  reps=   128  OK
+sieve        1000000 js               median=    2.0156 ms  cv=  3.3%  reps=     8  OK
+sieve        1000000 wasm             median=    1.4956 ms  cv=  2.2%  reps=     8  OK
+sieve        1000000 wasm_O0          median=    1.5028 ms  cv=  6.5%  reps=     8  OK
+sieve        1000000 wasm_C           median=    1.3112 ms  cv=  3.0%  reps=     8  OK
+sieve       10000000 js               median=   35.2568 ms  cv= 10.9%  reps=     1  OK
+sieve       10000000 wasm             median=   38.2756 ms  cv= 11.2%  reps=     1  OK
+sieve       10000000 wasm_O0          median=   28.4960 ms  cv=  5.4%  reps=     1  OK
+sieve       10000000 wasm_C           median=   29.4748 ms  cv= 10.3%  reps=     1  OK
+quicksort        100 js               median=    0.0020 ms  cv= 22.5%  reps=  4096  OK
+quicksort        100 wasm             median=    0.0012 ms  cv=  5.6%  reps=  8192  OK
+quicksort        100 wasm_O0          median=    0.0011 ms  cv= 11.9%  reps=  8192  OK
+quicksort        100 wasm_C           median=    0.0011 ms  cv= 13.3%  reps=  8192  OK
+quicksort       1000 js               median=    0.0241 ms  cv= 10.3%  reps=   512  OK
+quicksort       1000 wasm             median=    0.0117 ms  cv=  5.4%  reps=  1024  OK
+quicksort       1000 wasm_O0          median=    0.0142 ms  cv= 10.1%  reps=  1024  OK
+quicksort       1000 wasm_C           median=    0.0121 ms  cv=  6.6%  reps=  1024  OK
+quicksort      10000 js               median=    0.8425 ms  cv=  2.2%  reps=    16  OK
+quicksort      10000 wasm             median=    0.5751 ms  cv=  4.1%  reps=    32  OK
+quicksort      10000 wasm_O0          median=    0.6459 ms  cv=  9.4%  reps=    32  OK
+quicksort      10000 wasm_C           median=    0.7001 ms  cv= 11.3%  reps=    16  OK
+quicksort     100000 js               median=   10.6186 ms  cv=  7.7%  reps=     1  OK
+quicksort     100000 wasm             median=    7.5203 ms  cv=  3.0%  reps=     2  OK
+quicksort     100000 wasm_O0          median=    7.9264 ms  cv=  4.7%  reps=     2  OK
+quicksort     100000 wasm_C           median=    8.1823 ms  cv=  5.7%  reps=     2  OK
+quicksort    1000000 js               median=  130.0030 ms  cv=  8.3%  reps=     1  OK
+quicksort    1000000 wasm             median=   87.7607 ms  cv=  5.6%  reps=     1  OK
+quicksort    1000000 wasm_O0          median=   87.9799 ms  cv=  9.1%  reps=     1  OK
+quicksort    1000000 wasm_C           median=   91.3084 ms  cv=  2.4%  reps=     1  OK
+sum             1000 js               median=    0.0011 ms  cv=  2.9%  reps= 16384  OK
+sum             1000 wasm             median=    0.0012 ms  cv=  8.3%  reps= 16384  OK
+sum             1000 wasm_O0          median=    0.0011 ms  cv=  6.5%  reps= 16384  OK
+sum             1000 wasm_C           median=    0.0012 ms  cv= 12.2%  reps=  8192  OK
+sum             1000 wasm_nocopy      median=    0.0010 ms  cv= 14.3%  reps= 16384  OK
+sum             1000 wasm_O0_nocopy   median=    0.0010 ms  cv=  5.1%  reps=  8192  OK
+sum             1000 wasm_C_nocopy    median=    0.0010 ms  cv=  3.7%  reps= 16384  OK
+sum            10000 js               median=    0.0097 ms  cv=  4.6%  reps=  1024  OK
+sum            10000 wasm             median=    0.0114 ms  cv=  3.8%  reps=  1024  OK
+sum            10000 wasm_O0          median=    0.0111 ms  cv=  3.2%  reps=  1024  OK
+sum            10000 wasm_C           median=    0.0113 ms  cv= 13.8%  reps=  1024  OK
+sum            10000 wasm_nocopy      median=    0.0105 ms  cv=  3.3%  reps=  1024  OK
+sum            10000 wasm_O0_nocopy   median=    0.0095 ms  cv=  2.1%  reps=  2048  OK
+sum            10000 wasm_C_nocopy    median=    0.0099 ms  cv=  9.5%  reps=  2048  OK
+sum           100000 js               median=    0.0980 ms  cv=  4.6%  reps=   128  OK
+sum           100000 wasm             median=    0.1267 ms  cv=  3.9%  reps=   128  OK
+sum           100000 wasm_O0          median=    0.1201 ms  cv=  4.0%  reps=   128  OK
+sum           100000 wasm_C           median=    0.1219 ms  cv=  3.8%  reps=   128  OK
+sum           100000 wasm_nocopy      median=    0.0999 ms  cv=  3.4%  reps=   128  OK
+sum           100000 wasm_O0_nocopy   median=    0.1027 ms  cv=  2.9%  reps=   128  OK
+sum           100000 wasm_C_nocopy    median=    0.1054 ms  cv=  3.8%  reps=   128  OK
+sum          1000000 js               median=    1.1316 ms  cv=  3.0%  reps=    16  OK
+sum          1000000 wasm             median=    1.5693 ms  cv=  4.1%  reps=     8  OK
+sum          1000000 wasm_O0          median=    1.6426 ms  cv=  7.8%  reps=     8  OK
+sum          1000000 wasm_C           median=    1.5673 ms  cv=  4.4%  reps=     8  OK
+sum          1000000 wasm_nocopy      median=    1.1314 ms  cv=  4.2%  reps=    16  OK
+sum          1000000 wasm_O0_nocopy   median=    1.1892 ms  cv=  5.5%  reps=     8  OK
+sum          1000000 wasm_C_nocopy    median=    1.1232 ms  cv=  8.9%  reps=    16  OK
+sum         10000000 js               median=   11.4066 ms  cv=  4.0%  reps=     1  OK
+sum         10000000 wasm             median=   17.9081 ms  cv=  5.3%  reps=     1  OK
+sum         10000000 wasm_O0          median=   17.8277 ms  cv=  7.6%  reps=     1  OK
+sum         10000000 wasm_C           median=   17.4317 ms  cv=  4.9%  reps=     1  OK
+sum         10000000 wasm_nocopy      median=   11.7006 ms  cv= 17.1%  reps=     1  OK
+sum         10000000 wasm_O0_nocopy   median=   11.3574 ms  cv=  5.0%  reps=     1  OK
+sum         10000000 wasm_C_nocopy    median=   11.1099 ms  cv=  4.6%  reps=     1  OK
+calls           1000 js               median=    0.0006 ms  cv=  1.4%  reps= 16384  OK
+calls           1000 wasm             median=    0.0021 ms  cv= 10.9%  reps=  8192  OK
+calls           1000 wasm_O0          median=    0.0057 ms  cv=  7.9%  reps=  2048  OK
+calls           1000 wasm_C           median=    0.0058 ms  cv=  8.2%  reps=  2048  OK
+calls          10000 js               median=    0.0062 ms  cv=  2.5%  reps=  2048  OK
+calls          10000 wasm             median=    0.0623 ms  cv=  4.1%  reps=   256  OK
+calls          10000 wasm_O0          median=    0.0578 ms  cv=  5.3%  reps=   256  OK
+calls          10000 wasm_C           median=    0.0592 ms  cv= 13.5%  reps=   256  OK
+calls         100000 js               median=    0.0648 ms  cv=  4.1%  reps=   256  OK
+calls         100000 wasm             median=    0.6718 ms  cv= 10.6%  reps=    16  OK
+calls         100000 wasm_O0          median=    0.6764 ms  cv=  8.2%  reps=    16  OK
+calls         100000 wasm_C           median=    0.6105 ms  cv=  4.8%  reps=    16  OK
+calls        1000000 js               median=    0.8000 ms  cv=  4.3%  reps=    16  OK
+calls        1000000 wasm             median=    7.6637 ms  cv=  6.0%  reps=     2  OK
+calls        1000000 wasm_O0          median=    6.0686 ms  cv=  4.7%  reps=     2  OK
+calls        1000000 wasm_C           median=    5.5965 ms  cv=  7.6%  reps=     2  OK
+calls       10000000 js               median=    6.4262 ms  cv=  6.2%  reps=     2  OK
+calls       10000000 wasm             median=   69.1745 ms  cv=  9.8%  reps=     1  OK
+calls       10000000 wasm_O0          median=   63.9930 ms  cv=  6.8%  reps=     1  OK
+calls       10000000 wasm_C           median=   61.0097 ms  cv= 17.5%  reps=     1  OK
+
+Готово: 155 вимірювань, розбіжностей результатів: 0
